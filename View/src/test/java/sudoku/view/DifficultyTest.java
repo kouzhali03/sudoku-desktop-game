@@ -20,6 +20,7 @@ public class DifficultyTest {
         assertEquals(30, countEmptyFields(board));
     }
 
+    //when testing medium level the grid should have 50 empty fields
     @Test
    public void testMediumLevel() throws FillingBoardSudokuException {
         SudokuBoard board = new SudokuBoard(new BacktrackingSudokuSolver());
@@ -29,15 +30,17 @@ public class DifficultyTest {
 
         assertEquals(50, countEmptyFields(board));
     }
+
+    //test that there are 70 empty fields when the hard level is chosen
     @Test
-public void testHardLevel() throws FillingBoardSudokuException {
-    SudokuBoard board = new SudokuBoard(new BacktrackingSudokuSolver());
-    board.solveGame();
+    public void testHardLevel() throws FillingBoardSudokuException {
+        SudokuBoard board = new SudokuBoard(new BacktrackingSudokuSolver());
+        board.solveGame();
 
-    DifficultyEnum.HARD.clearSudokuFieldsFromSudokuBoardBasedOnDifficulty(board);
+        DifficultyEnum.HARD.clearSudokuFieldsFromSudokuBoardBasedOnDifficulty(board);
 
-    assertEquals(70, countEmptyFields(board));
-}
+        assertEquals(70, countEmptyFields(board));
+    }
 
     //helper method to count the number of fields empty
     private int countEmptyFields(SudokuBoard board) {
